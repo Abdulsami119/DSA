@@ -1,2 +1,8 @@
+# PulsePath cases
+# Line 1: next arrival number, event counter. Line 2: number of cases.
+# Then one line per case:
+#   id name type location severity status ambulanceId hospitalId sequence historyCount
+# followed by a "status eventNumber" pair for each history entry (and optional deliveredAt).
+# A Waiting case uses -1 for ambulanceId and hospitalId.
 1 0
 0

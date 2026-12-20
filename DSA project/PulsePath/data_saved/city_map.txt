@@ -1,3 +1,6 @@
+# PulsePath city map (saved session)
+# First line: number of nodes. Then one line each: id name x y
+# Next line: number of two-way roads. Then one line each: from to length
 30
 0 Faizabad_Interchange 940 520
 1 Zero_Point_Interchange 710 445
@@ -28,7 +31,8 @@
 26 F-5 1050 70
 27 F-9_Park 400 235
 28 Margalla_Road 560 40
-29 Air_University_Islamabad 430 125
+29 Air_University_Islamabad 4# Two-way roads: from to length
+30 125
 57
 0 1 5
 0 19 5

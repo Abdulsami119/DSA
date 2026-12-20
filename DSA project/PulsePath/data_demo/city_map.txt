@@ -1,3 +1,6 @@
+# PulsePath city map
+# First line: number of nodes. Then one line each: id name x y
+# Next line: number of two-way roads. Then one line each: from to length
 18
 0 Central_Square 400 300
 1 North_Market 400 100
@@ -17,6 +20,7 @@
 15 Bridge_Point 560 560
 16 Suburb_North 230 60
 17 Remote_Village 780 580
+# Two-way roads: from to length
 31
 0 1 6
 0 2 5
