@@ -1,3 +1,5 @@
+// ---------- PulsePath GUI: SFML desktop interface for emergency dispatch ----------
+
 #include <cmath>
 #include <direct.h>
 #include <ctime>
@@ -11,6 +13,8 @@
 #include "FileHandler.h"
 #include "Widgets.h"
 using namespace std;
+
+// ---------- Responsive layout metrics (recomputed from window size) ----------
 
 static float WINDOW_W = 1600.f;
 static float WINDOW_H = 900.f;
@@ -681,6 +685,7 @@ static void syncRouteForSelectedCase(AppState& app) {
         app.hasRoute = true;
         app.routePreDispatch = true;
     } else {
+        // Generic info / confirmation dialog lines & fields
         app.hasRoute = false;
         app.routePreDispatch = false;
     }
@@ -691,6 +696,7 @@ static void selectCase(AppState& app, InputBox& caseIdBox, int caseId) {
     if (caseId == NO_ID) {
         caseIdBox.clear();
     } else {
+        // Generic info / confirmation dialog lines & fields
         caseIdBox.setText(intToText(caseId));
     }
     syncRouteForSelectedCase(app);
@@ -726,7 +732,7 @@ static void collectInProgressIds(const System& sys, LinkedList<int>& outIds) {
     }
 }
 
-// ---------- Map drawing & hover ----------
+// ---------- Map drawing & hover: renders city graph, routes, icons, banner, and legend ----------
 
 static void updateMapHover(AppState& app, const MapTransform& t, float mx, float my) {
     app.hoveredNode = -1;
@@ -833,6 +839,7 @@ static AnimState computeAnimatedAmbulance(const Graph& graph, const MapTransform
         targetDist = patientDist;
         out.phaseLabel = "Picking up Patient";
     } else {
+        // Generic info / confirmation dialog lines & fields
         targetDist = patientDist + (elapsedSec - leg1Time - pickupPause) * speed;
         out.phaseLabel = "Transporting to H" + intToText(route.hospitalId);
     }
@@ -1057,6 +1064,7 @@ static void drawMap(sf::RenderWindow& window, const sf::Font& font, const AppSta
                      + " selected - click '+ Add Case' to prefill this location.";
         drawText(window, font, tip, 26.f, 69.f, 13, sf::Color(160, 215, 255));
     } else {
+        // Generic info / confirmation dialog lines & fields
         drawText(window, font,
                  "Tip: Click a case on the right to act on it, or click a map node to prefill location.",
                  26.f, 69.f, 13, sf::Color(145, 158, 182));
@@ -1453,6 +1461,7 @@ static void drawSelectedPanel(sf::RenderWindow& window, const sf::Font& font, co
     } else if (sel->status == DELIVERED) {
         sb.selDischarge.draw(window);
     } else {
+        // Generic info / confirmation dialog lines & fields
         drawText(window, font, "Archived in AVL History", x + 115.f, y + 56.f, 13, sf::Color(155, 195, 165));
     }
 }
@@ -1718,6 +1727,7 @@ static void finishDialog(Dialog& d, const sf::Font& font, const string& labelA, 
     } else if (d.kind == DIALOG_HISTORY) {
         cursor = d.y + 54.f + HISTORY_PAGE_SIZE * 27.f + 8.f;
     } else {
+        // Generic info / confirmation dialog lines & fields
         cursor = d.y + 50.f + d.lineCount * 22.f;
     }
     d.errorY = cursor;
@@ -1891,6 +1901,7 @@ static void drawDialog(sf::RenderWindow& window, const sf::Font& font, Dialog& d
         d.actionB.setEnabled(app.recordsPage + 1 < totalPages);
     }
 
+    // --- Dialog backdrop, card frame, and title bar ---
     sf::RectangleShape shade(sf::Vector2f(WINDOW_W, WINDOW_H));
     shade.setFillColor(sf::Color(0, 0, 0, 165));
     window.draw(shade);
@@ -1910,6 +1921,7 @@ static void drawDialog(sf::RenderWindow& window, const sf::Font& font, Dialog& d
 
     drawText(window, font, d.title, d.x + 20.f, d.y + 9.f, 17, sf::Color(221, 234, 250));
 
+    // --- Dialog body: render by dialog kind ---
     if (d.kind == DIALOG_HISTORY) {
         LinkedList<int> ids;
         app.sys->getDischargedIds(ids);
@@ -1918,6 +1930,7 @@ static void drawDialog(sf::RenderWindow& window, const sf::Font& font, Dialog& d
             drawText(window, font, "No discharged cases in history yet.", d.x + 20.f, d.y + 62.f, 15,
                      sf::Color(165, 175, 195));
         } else {
+        // Generic info / confirmation dialog lines & fields
             drawText(window, font, "Click any row to view its full details and status timeline.",
                      d.x + 20.f, d.y + 44.f, 12, sf::Color(150, 165, 190));
             int startIdx = app.historyPage * HISTORY_PAGE_SIZE;
@@ -1963,6 +1976,7 @@ static void drawDialog(sf::RenderWindow& window, const sf::Font& font, Dialog& d
             }
         }
     } else if (d.kind == DIALOG_RECORDS) {
+        // Patient Records table: search bar, hospital-grouped rows, inline Discharge button
         app.recordsHitCount = 0;
         app.recordsDischargeHitCount = 0;
         drawText(window, font, "Search by case ID or patient name", d.x + 20.f, d.y + 61.f, 12, UI_MUTED);
@@ -2060,6 +2074,7 @@ static void drawDialog(sf::RenderWindow& window, const sf::Font& font, Dialog& d
         drawText(window, font, "Records remain listed after discharge; arrival time and status history are available in details.",
                  d.x + 20.f, d.y + d.h - 78.f, 11, UI_MUTED);
     } else if (d.isCaseForm()) {
+        // Add / Edit Case form: ID preview, text fields, location dropdown, severity pills
         int row = 0;
         float inputX = d.x + 205.f;
         float inputW = d.w - 225.f;
@@ -2092,6 +2107,7 @@ static void drawDialog(sf::RenderWindow& window, const sf::Font& font, Dialog& d
         d.sevMedBtn.draw(window);
         d.sevHighBtn.draw(window);
     } else {
+        // Generic info / confirmation dialog lines & fields
         for (int i = 0; i < d.fieldCount; i++) {
             drawText(window, font, d.fieldLabels[i], d.x + 20.f, d.y + 60.f + i * 44.f, 14,
                      sf::Color(215, 222, 235));
@@ -2103,6 +2119,7 @@ static void drawDialog(sf::RenderWindow& window, const sf::Font& font, Dialog& d
         }
     }
 
+    // --- Dialog footer: validation error, action buttons, and open dropdown overlay ---
     if (!d.error.empty()) {
         drawText(window, font, d.error, d.x + 20.f, d.errorY + 2.f, 13, sf::Color(255, 118, 118));
     }
@@ -2145,6 +2162,7 @@ static bool submitDialog(Dialog& d, int which, AppState& app, const sf::Font& fo
             setStatus(app, STATUS_OK, message + " Showing recommended route for priority case #"
                       + intToText(app.route.caseId) + ".");
         } else {
+        // Generic info / confirmation dialog lines & fields
             string routeMessage;
             DispatchInfo unavailable;
             app.sys->getRecommendedDispatch(unavailable, routeMessage);
@@ -2188,6 +2206,7 @@ static bool submitDialog(Dialog& d, int which, AppState& app, const sf::Font& fo
         return false;
     }
 
+    // --- Dialog body: render by dialog kind ---
     if (d.kind == DIALOG_HISTORY) {
         if (which == 0 && app.historyPage > 0) {
             app.historyPage--;
@@ -2216,6 +2235,7 @@ static bool submitDialog(Dialog& d, int which, AppState& app, const sf::Font& fo
 
 static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, const sf::Font& font,
                               InputBox& caseIdBox) {
+    // --- Keyboard shortcuts: Esc closes, Enter submits, Tab cycles fields ---
 #if SFML_VERSION_MAJOR >= 3
     if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
         if (key->code == PP_KEYBOARD_ESCAPE) {
@@ -2242,6 +2262,7 @@ static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, 
             if (d.isCaseForm() && d.locationDropdown.isOpen()) {
                 d.locationDropdown.close();
             } else {
+        // Generic info / confirmation dialog lines & fields
                 d.kind = DIALOG_NONE;
             }
         } else if (event.key.code == PP_KEYBOARD_RETURN) {
@@ -2271,6 +2292,7 @@ static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, 
     }
 #endif
 
+    // --- Location dropdown interaction (consumes clicks/wheel while open) ---
     if (d.isCaseForm() && d.locationDropdown.handleEvent(event)) {
         for (int i = 0; i < d.fieldCount; i++) {
             d.fields[i].setFocused(false);
@@ -2278,6 +2300,7 @@ static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, 
         return;
     }
 
+    // --- Mouse wheel pagination (Records & History dialogs) ---
 #if SFML_VERSION_MAJOR >= 3
     if (const auto* wheel = event.getIf<sf::Event::MouseWheelScrolled>()) {
         if (d.kind == DIALOG_RECORDS) {
@@ -2289,7 +2312,8 @@ static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, 
             else if (wheel->delta > 0 && app.recordsPage > 0) app.recordsPage--;
             return;
         }
-        if (d.kind == DIALOG_HISTORY) {
+        // --- Dialog body: render by dialog kind ---
+    if (d.kind == DIALOG_HISTORY) {
             if (wheel->delta < 0) {
                 if (d.actionB.isEnabled()) submitDialog(d, 1, app, font, caseIdBox);
             } else if (wheel->delta > 0) {
@@ -2328,6 +2352,7 @@ static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, 
     }
 #endif
 
+    // --- Text field typing & live search reset ---
     string previousRecordsSearch = d.kind == DIALOG_RECORDS ? d.fields[0].getText() : "";
     for (int i = 0; i < d.fieldCount; i++) {
         d.fields[i].handleEvent(event);
@@ -2336,6 +2361,7 @@ static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, 
         app.recordsPage = 0;
     }
 
+    // --- Mouse clicks: severity pills, footer buttons, and clickable table rows ---
 #if SFML_VERSION_MAJOR >= 3
     if (const auto* mouse = event.getIf<sf::Event::MouseButtonPressed>()) {
         if (mouse->button != PP_MOUSE_LEFT) return;
@@ -2396,6 +2422,7 @@ static void handleDialogEvent(const sf::Event& event, Dialog& d, AppState& app, 
                         }
                         setStatus(app, STATUS_OK, message + " Record retained in Patient Records.");
                     } else {
+        // Generic info / confirmation dialog lines & fields
                         setStatus(app, STATUS_ERR, message);
                     }
                     return;
@@ -2500,7 +2527,7 @@ static void searchFromBox(AppState& app, Dialog& dialog, const sf::Font& font, c
     openDetailsDialog(dialog, font, *app.sys, *e);
 }
 
-// ---------- Front Page ----------
+// ---------- Front Page: welcome screen, hero metrics, and session loading ----------
 
 struct FrontButton {
     float x, y, w, h;
@@ -2588,6 +2615,7 @@ static void drawFrontPage(sf::RenderWindow& window, const sf::Font& font, const 
     leftShade.setFillColor(sf::Color(8, 18, 31, hasFrontImage ? 205 : 255));
     window.draw(leftShade);
 
+    // --- Brand logo & status pill ---
     const float contentX = WINDOW_W * 0.065f;
     const float contentW = WINDOW_W * 0.405f;
     const float topY = WINDOW_H * 0.105f;
@@ -2609,6 +2637,7 @@ static void drawFrontPage(sf::RenderWindow& window, const sf::Font& font, const 
     liveDot.setFillColor(sf::Color(94, 194, 151));
     window.draw(liveDot);
 
+    // --- Hero headline & live network metric cards ---
     drawText(window, font, "Every call deserves", contentX, WINDOW_H * 0.265f, 38, UI_TEXT);
     drawText(window, font, "a faster response.", contentX, WINDOW_H * 0.325f, 38,
              sf::Color(119, 177, 231));
@@ -2635,6 +2664,7 @@ static void drawFrontPage(sf::RenderWindow& window, const sf::Font& font, const 
         drawText(window, font, metricLabels[i], mx + 13.f, metricY + 39.f, 10, UI_MUTED);
     }
 
+    // --- Front page action buttons & keyboard hints ---
     float buttonY = WINDOW_H * 0.625f;
     continueBtn.draw(window, font);
     newBtn.draw(window, font);
@@ -2647,6 +2677,7 @@ static void drawFrontPage(sf::RenderWindow& window, const sf::Font& font, const 
                  + "     Esc: exit",
              contentX, WINDOW_H * 0.86f, 12, sf::Color(119, 139, 162));
 
+    // --- Fallback medical emblem when background image is absent ---
     if (!hasFrontImage) {
         sf::CircleShape emblem(72.f);
         emblem.setOrigin(sf::Vector2f(72.f, 72.f));
@@ -2703,7 +2734,7 @@ static bool loadSessionFolder(AppState& app, InputBox& caseIdBox, const string& 
     return true;
 }
 
-// ---------- Main ----------
+// ---------- Main: asset loading, widget setup, event loop, and rendering ----------
 
 int main(int argc, char* argv[]) {
     sf::VideoMode desktop = sf::VideoMode::getDesktopMode();
@@ -2726,6 +2757,7 @@ int main(int argc, char* argv[]) {
     }
     setStatus(app, STATUS_OK, initMessage);
 
+    // --- Load font, front-page hero image, and open fullscreen window ---
     sf::Font font;
     if (!ppFontOpen(font, "assets/arial.ttf")) {
         cout << "Could not load assets/arial.ttf. Run from the PulsePath folder." << endl;
@@ -2759,6 +2791,7 @@ int main(int argc, char* argv[]) {
             crop.left = (static_cast<int>(texSize.x) - crop.width) / 2;
 #endif
         } else {
+        // Generic info / confirmation dialog lines & fields
 #if SFML_VERSION_MAJOR >= 3
             crop.size.y = static_cast<int>(static_cast<float>(texSize.x) / targetAspect);
             crop.position.y = (static_cast<int>(texSize.y) - crop.size.y) / 2;
@@ -2842,6 +2875,7 @@ int main(int argc, char* argv[]) {
 
     Dialog dialog;
 
+    // --- Main event & render loop ---
     while (window.isOpen() && !app.shouldClose) {
         MapTransform mapT = computeMapTransform(app.sys->getGraph());
 
@@ -2859,11 +2893,13 @@ int main(int argc, char* argv[]) {
                     addLine(dialog, "Would you like to save before exiting?");
                     finishDialog(dialog, font, "Save & Exit", BTN_SUCCESS, "Discard & Exit", BTN_DANGER, "Cancel");
                 } else {
+        // Generic info / confirmation dialog lines & fields
                     window.close();
                 }
                 continue;
             }
 
+            // --- Front page keyboard & mouse navigation ---
             if (app.screen == SCREEN_FRONT) {
                 hasSaved = hasSavedSession(saveFolder);
                 frontContinueBtn.setEnabled(hasSaved);
@@ -2909,6 +2945,7 @@ int main(int argc, char* argv[]) {
                             setStatus(app, STATUS_OK, "Resumed last saved session.");
                             app.screen = SCREEN_DISPATCH;
                         } else {
+        // Generic info / confirmation dialog lines & fields
                             setStatus(app, STATUS_ERR, "Continue failed: " + loadMsg);
                         }
                     } else if (frontNewBtn.contains(mx, my)) {
@@ -2916,6 +2953,7 @@ int main(int argc, char* argv[]) {
                             setStatus(app, STATUS_OK, loadMsg);
                             app.screen = SCREEN_DISPATCH;
                         } else {
+        // Generic info / confirmation dialog lines & fields
                             setStatus(app, STATUS_ERR, "Start New failed: " + loadMsg);
                         }
                     } else if (frontExitBtn.contains(mx, my)) {
@@ -2925,11 +2963,13 @@ int main(int argc, char* argv[]) {
                 continue;
             }
 
+            // --- Modal dialog input routing (blocks dashboard input while open) ---
             if (dialog.kind != DIALOG_NONE) {
                 handleDialogEvent(event, dialog, app, font, caseIdBox);
                 continue;
             }
 
+            // --- Case ID search box typing & Enter-to-search ---
             string prevBoxText = caseIdBox.getText();
             caseIdBox.handleEvent(event);
             if (caseIdBox.getText() != prevBoxText) {
@@ -3009,6 +3049,7 @@ int main(int argc, char* argv[]) {
                         selectCase(app, caseIdBox, info.caseId);
                         setStatus(app, STATUS_OK, message);
                     } else {
+        // Generic info / confirmation dialog lines & fields
                         setStatus(app, STATUS_WARN, "Not dispatched: " + message);
                     }
                 } else if (menuBtn.contains(mx, my)) {
@@ -3023,6 +3064,7 @@ int main(int argc, char* argv[]) {
                         hasSaved = true;
                         setStatus(app, STATUS_OK, message);
                     } else {
+        // Generic info / confirmation dialog lines & fields
                         setStatus(app, STATUS_ERR, message);
                     }
                 } else if (recordsBtn.contains(mx, my)) {
@@ -3043,6 +3085,7 @@ int main(int argc, char* argv[]) {
                         addLine(dialog, "Would you like to save before exiting?");
                         finishDialog(dialog, font, "Save & Exit", BTN_SUCCESS, "Discard & Exit", BTN_DANGER, "Cancel");
                     } else {
+        // Generic info / confirmation dialog lines & fields
                         window.close();
                     }
                 } else if (app.hasRoute && hideRouteBtn.contains(mx, my)) {
@@ -3082,12 +3125,14 @@ int main(int argc, char* argv[]) {
                             selectCase(app, caseIdBox, NO_ID);
                             setStatus(app, STATUS_OK, message);
                         } else {
+        // Generic info / confirmation dialog lines & fields
                             setStatus(app, STATUS_ERR, message);
                         }
                     } else if (sel != nullptr && sel->status == DISPATCHED && sb.selDeliver.contains(mx, my)) {
                         if (markEmergencyDelivered(app, sel->id, message)) {
                             setStatus(app, STATUS_OK, message);
                         } else {
+        // Generic info / confirmation dialog lines & fields
                             setStatus(app, STATUS_ERR, message);
                         }
                     } else if (sel != nullptr && sel->status == DELIVERED && sb.selDischarge.contains(mx, my)) {
@@ -3095,6 +3140,7 @@ int main(int argc, char* argv[]) {
                             app.dirty = true;
                             setStatus(app, STATUS_OK, message);
                         } else {
+        // Generic info / confirmation dialog lines & fields
                             setStatus(app, STATUS_ERR, message);
                         }
                     }
@@ -3107,6 +3153,7 @@ int main(int argc, char* argv[]) {
                                 if (markEmergencyDelivered(app, hit.id, message)) {
                                     setStatus(app, STATUS_OK, message);
                                 } else {
+        // Generic info / confirmation dialog lines & fields
                                     setStatus(app, STATUS_ERR, message);
                                 }
                                 handled = true;
@@ -3197,6 +3244,7 @@ int main(int argc, char* argv[]) {
                                 setStatus(app, STATUS_INFO, "Selected " + nodeLabel(*app.sys, app.selectedNode)
                                           + ". Click '+ Add Case' to prefill this location.");
                             } else {
+        // Generic info / confirmation dialog lines & fields
                                 app.selectedNode = -1;
                             }
                         }
@@ -3205,6 +3253,7 @@ int main(int argc, char* argv[]) {
             }
         }
 
+        // --- Per-frame animation & button hover updates ---
         sf::Vector2i mouse = sf::Mouse::getPosition(window);
         float mx = static_cast<float>(mouse.x);
         float my = static_cast<float>(mouse.y);
@@ -3251,6 +3300,7 @@ int main(int argc, char* argv[]) {
                 if (dialog.hasB) dialog.actionB.updateHover(mx, my);
             }
         } else {
+        // Generic info / confirmation dialog lines & fields
             updateMapHover(app, mapT, mx, my);
             addBtn.updateHover(mx, my);
             dispatchBtn.updateHover(mx, my);
@@ -3330,13 +3380,14 @@ int main(int argc, char* argv[]) {
         clearBtn.draw(window);
         exitTopBtn.draw(window);
 
+        // --- Dashboard panels: map + right sidebar ---
         drawMap(window, font, app, mapT, hideRouteBtn);
         drawWaitingPanel(window, font, app, sb, mx, my);
         drawInProgressPanel(window, font, app, sb, mx, my);
         drawSelectedPanel(window, font, app, sb);
         drawResourcePanels(window, font, app, sb, mx, my);
 
-        // Status bar
+        // --- Bottom status bar & top-most modal / map tooltip ---
         drawUiRoundedRect(window, 10.f, STATUS_Y, WINDOW_W - 20.f, 24.f, 7.f,
                           sf::Color(17, 28, 41), sf::Color(38, 54, 72), 1.f);
 
@@ -3353,6 +3404,7 @@ int main(int argc, char* argv[]) {
             dot.setFillColor(sf::Color(235, 85, 85));
             statusColor = sf::Color(255, 150, 150);
         } else {
+        // Generic info / confirmation dialog lines & fields
             dot.setFillColor(sf::Color(100, 175, 245));
         }
         window.draw(dot);
@@ -3361,6 +3413,7 @@ int main(int argc, char* argv[]) {
         if (dialog.kind != DIALOG_NONE) {
             drawDialog(window, font, dialog, app, mx, my);
         } else {
+        // Generic info / confirmation dialog lines & fields
             drawMapTooltip(window, font, app, mx, my);
         }
 

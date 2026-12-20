@@ -1,3 +1,4 @@
+// Generic binary heap (priority queue) ordered by T::hasHigherPriority.
 #ifndef HEAP_H
 #define HEAP_H
 

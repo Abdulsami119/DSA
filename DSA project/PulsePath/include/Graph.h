@@ -1,3 +1,4 @@
+// Undirected weighted city map graph and Dijkstra ShortestPaths container.
 #ifndef GRAPH_H
 #define GRAPH_H
 

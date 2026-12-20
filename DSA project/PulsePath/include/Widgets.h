@@ -1,3 +1,4 @@
+// Reusable SFML UI widgets: rounded drawing helper, Button, InputBox, and Dropdown.
 #ifndef WIDGETS_H
 #define WIDGETS_H
 
@@ -6,6 +7,8 @@
 #include <SFML/Graphics.hpp>
 #include "SfmlCompat.h"
 using namespace std;
+
+// ---------- Shared button styles & rounded-rect primitive ----------
 
 enum ButtonStyle {
     BTN_NEUTRAL,
@@ -48,7 +51,8 @@ inline void drawUiRoundedRect(sf::RenderTarget& target, float x, float y, float 
     target.draw(shape);
 }
 
-// A rounded button with consistent hover, pressed, and disabled states.
+// ---------- Button widget ----------
+// A rounded button with consistent hover, pressed, selected, and disabled states.
 class Button {
 private:
     sf::RectangleShape box;
@@ -183,6 +187,7 @@ public:
     }
 };
 
+// ---------- InputBox widget ----------
 // A one-line text field with placeholder support. Click it to type, Backspace deletes.
 class InputBox {
 private:
@@ -293,6 +298,7 @@ public:
     }
 };
 
+// ---------- Dropdown widget ----------
 // A clickable dropdown selector with scrollable item list
 class Dropdown {
 private:

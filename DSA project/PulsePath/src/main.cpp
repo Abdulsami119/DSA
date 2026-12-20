@@ -1,3 +1,5 @@
+// ---------- Console UI: interactive CLI entry point & text formatting helpers ----------
+
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -66,7 +68,7 @@ static bool parseWholeNumber(const string& text, int& value) {
     return true;
 }
 
-// ---------- Reading input ----------
+// ---------- Reading input: safe line/integer prompts from stdin ----------
 
 static bool readLine(const string& prompt, string& line) {
     cout << prompt;
@@ -126,7 +128,7 @@ static bool askYesNo(const string& prompt) {
     return !line.empty() && (line[0] == 'y' || line[0] == 'Y');
 }
 
-// ---------- Printing ----------
+// ---------- Printing: formatted tables, routes, and case details ----------
 
 static void report(bool ok, const string& message) {
     cout << (ok ? "OK: " : "Error: ") << message << endl;
@@ -200,7 +202,7 @@ static void printMenu() {
     cout << " 0. Exit" << endl;
 }
 
-// ---------- Display options ----------
+// ---------- Display options: menu commands that inspect system state ----------
 
 static void showWaiting(const System& sys) {
     LinkedList<int> ids;
@@ -320,7 +322,7 @@ static void showMap(const System& sys) {
     }
 }
 
-// ---------- Action options ----------
+// ---------- Action options: menu commands that mutate cases or save data ----------
 
 static void addAction(System& sys) {
     int id = 0;
@@ -466,7 +468,7 @@ static void loadAction(System*& sys, const string& folder) {
     cout << "OK: " << message << endl;
 }
 
-// ---------- Main ----------
+// ---------- Main: startup data load & interactive command loop ----------
 
 int main(int argc, char* argv[]) {
     string folder = "data";

@@ -1,3 +1,5 @@
+// ---------- Graph: city map nodes & undirected roads ----------
+
 #include "Graph.h"
 #include "Heap.h"
 
@@ -92,7 +94,7 @@ const MapNode& Graph::getNodeInfo(int node) const {
 const LinkedList<Road>& Graph::getRoadsFrom(int node) const {
     return adjacency[node];
 }
-// ---------- ShortestPaths ----------
+// ---------- ShortestPaths: stores Dijkstra distance & parent arrays ----------
 
 ShortestPaths::ShortestPaths() : nodeTotal(0), source(-1), distance(nullptr), previous(nullptr) {}
 
@@ -154,7 +156,7 @@ bool ShortestPaths::getPath(int node, LinkedList<int>& path) const {
     return true;
 }
 
-// ---------- Dijkstra ----------
+// ---------- Dijkstra: min-heap shortest-path search from one source node ----------
 
 struct DijkstraEntry {
     int node;

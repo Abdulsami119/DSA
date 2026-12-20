@@ -1,3 +1,4 @@
+// Self-balancing AVL binary search tree keyed by int (used for discharged history).
 #ifndef AVLTREE_H
 #define AVLTREE_H
 

@@ -1,3 +1,5 @@
+// ---------- File parsing helpers: line reader, tokenization, and int validation ----------
+
 #include "FileHandler.h"
 #include <climits>
 #include <fstream>
@@ -162,7 +164,7 @@ static bool checkNoExtraData(LineReader& reader, const string& path, string& mes
     return true;
 }
 
-// ---------- City map ----------
+// ---------- City map: load nodes and two-way roads from city_map.txt ----------
 
 static bool readCityMap(Graph& graph, LineReader& reader, const string& path, string& message) {
     int nodeCount = 0;
@@ -264,7 +266,7 @@ bool loadCityMap(System& sys, const string& path, string& message) {
     return true;
 }
 
-// ---------- Ambulances ----------
+// ---------- Ambulances: load fleet state from ambulances.txt ----------
 
 bool loadAmbulances(System& sys, const string& path, string& message) {
     if (sys.getGraph().getNodeCount() == 0) {
@@ -325,7 +327,7 @@ bool loadAmbulances(System& sys, const string& path, string& message) {
     return true;
 }
 
-// ---------- Hospitals ----------
+// ---------- Hospitals: load hospital capacity & beds from hospitals.txt ----------
 
 bool loadHospitals(System& sys, const string& path, string& message) {
     if (sys.getGraph().getNodeCount() == 0) {
@@ -391,7 +393,7 @@ bool loadHospitals(System& sys, const string& path, string& message) {
     return true;
 }
 
-// ---------- Saving ----------
+// ---------- Saving: write map, ambulances, and hospitals back to disk ----------
 
 static bool openForWriting(ofstream& file, const string& path, string& message) {
     file.open(path.c_str());
@@ -498,7 +500,9 @@ bool saveHospitals(const System& sys, const string& path, string& message) {
     }
     message = "Saved " + intToText(ids.size()) + " hospitals to " + path + ".";
     return true;
-}// ---------- Cases ----------
+}
+
+// ---------- Cases: load & save emergency cases and their status histories ----------
 
 static const int MAX_CASES = 100000;
 
@@ -834,7 +838,7 @@ bool saveCases(const System& sys, const string& path, string& message) {
     return true;
 }
 
-// ---------- Whole system ----------
+// ---------- Whole system: atomic folder load & save of all 4 data files ----------
 
 static string joinPath(const string& folder, const string& fileName) {
     if (folder.empty()) {

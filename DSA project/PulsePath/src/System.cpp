@@ -1,3 +1,5 @@
+// ---------- System core: initialization & small validation helpers ----------
+
 #include "System.h"
 #include <ctime>
 #include <sstream>
@@ -33,7 +35,7 @@ const Graph& System::getGraph() const {
     return graph;
 }
 
-// ---------- Ambulances and hospitals ----------
+// ---------- Ambulances and hospitals: register and look up resources ----------
 
 bool System::addAmbulance(int id, int location, bool isFree) {
     if (id <= 0 || !graph.isValidNode(location) || ambulances.contains(id)) {
@@ -62,7 +64,7 @@ const Hospital* System::findHospital(int id) const {
     return hospitals.find(id);
 }
 
-// ---------- Emergencies ----------
+// ---------- Emergencies: add, edit, cancel, and validate active cases ----------
 
 bool System::validateCaseDetails(const string& name, const string& type,
                                  int node, int severity, string& message) const {
@@ -223,7 +225,7 @@ int System::getWaitingCount() const {
 int System::getActiveCount() const {
     return activeCases.size();
 }
-// ---------- Dispatch ----------
+// ---------- Dispatch: pick highest-priority case + nearest ambulance & hospital ----------
 
 int System::chooseNearestAmbulance(const ShortestPaths& paths, bool& anyFree) const {
     anyFree = false;
@@ -374,7 +376,7 @@ bool System::dispatchNext(DispatchInfo& info, string& message) {
               + " (distance " + numberToText(info.hospitalDistance) + ").";
     return true;
 }
-// ---------- Delivered and Discharged ----------
+// ---------- Delivered and Discharged: advance case lifecycle & free resources ----------
 
 Emergency* System::findActiveCaseOrExplain(int id, string& message) {
     Emergency* emergency = activeCases.find(id);
@@ -456,7 +458,7 @@ bool System::dischargePatient(int id, string& message) {
     return true;
 }
 
-// ---------- Sorted ID lists ----------
+// ---------- Sorted ID lists: snapshot ordered IDs for UI/tables/saving ----------
 
 // Writes every key it is given to the end of a list
 template <typename T>
@@ -515,7 +517,7 @@ int System::getHospitalCount() const {
     return hospitals.size();
 }
 
-// ---------- Restoring saved cases ----------
+// ---------- Restoring saved cases: reload persisted cases without re-allocating resources ----------
 
 bool System::restoreCase(const Emergency& emergency) {
     if (activeCases.contains(emergency.id) || history.contains(emergency.id)) {

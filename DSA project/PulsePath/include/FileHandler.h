@@ -1,3 +1,4 @@
+// Text file persistence: loads and saves city_map, ambulances, hospitals, and cases.
 #ifndef FILEHANDLER_H
 #define FILEHANDLER_H
 

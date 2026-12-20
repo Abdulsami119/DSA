@@ -1,3 +1,4 @@
+// Core PulsePath engine: coordinates map graph, priority queue, resources, and case lifecycle.
 #ifndef SYSTEM_H
 #define SYSTEM_H
 

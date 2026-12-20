@@ -1,3 +1,4 @@
+// Hospital entity: tracks facility ID, map node, and total/available beds.
 #ifndef HOSPITAL_H
 #define HOSPITAL_H
 

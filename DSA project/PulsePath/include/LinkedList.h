@@ -1,3 +1,4 @@
+// Singly linked list with tail pointer for O(1) head/tail insertions.
 #ifndef LINKEDLIST_H
 #define LINKEDLIST_H
 

@@ -1,3 +1,4 @@
+// Chained hash table keyed by int with automatic rehashing.
 #ifndef HASHTABLE_H
 #define HASHTABLE_H
 

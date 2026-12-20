@@ -1,3 +1,4 @@
+// Emergency case model: statuses, priority-queue WaitingEntry, and status history.
 #ifndef EMERGENCY_H
 #define EMERGENCY_H
 

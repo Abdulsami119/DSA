@@ -1,13 +1,17 @@
+// SFML compatibility layer: abstracts SFML 2.5.1 vs SFML 3 API differences
+// so GUI and widget code can use one set of macros and helpers.
 #ifndef SFML_COMPAT_H
 #define SFML_COMPAT_H
 
 #include <SFML/Graphics.hpp>
 #include <string>
 
+// Guard against unsupported SFML versions at compile time
 #if SFML_VERSION_MAJOR != 2 || SFML_VERSION_MINOR != 5 || SFML_VERSION_PATCH != 1
 #error PulsePath requires SFML 2.5.1
 #endif
 
+// ---------- SFML 3 API shims ----------
 #if SFML_VERSION_MAJOR >= 3
 #define PP_MOUSE_LEFT sf::Mouse::Button::Left
 #define PP_KEYBOARD_ESCAPE sf::Keyboard::Key::Escape
@@ -50,6 +54,7 @@ inline std::string ppFitTextToWidth(const std::string& value, const sf::Font& fo
 inline bool ppFontOpen(sf::Font& font, const char* path) { return font.openFromFile(path); }
 inline bool ppTextureLoad(sf::Texture& texture, const char* path) { return texture.loadFromFile(path); }
 inline sf::Angle ppDegrees(float degrees) { return sf::degrees(degrees); }
+// ---------- SFML 2.5.1 API shims ----------
 #else
 #define PP_MOUSE_LEFT sf::Mouse::Left
 #define PP_KEYBOARD_ESCAPE sf::Keyboard::Escape

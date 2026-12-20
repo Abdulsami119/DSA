@@ -1,3 +1,4 @@
+// Ambulance entity: tracks unit ID, current map node, and availability.
 #ifndef AMBULANCE_H
 #define AMBULANCE_H
 
