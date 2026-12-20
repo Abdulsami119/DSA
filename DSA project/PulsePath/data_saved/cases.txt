@@ -1,0 +1,9 @@
+8 23
+7
+4 Hamza accident 16 3 Dispatched 3 2 4 2 Waiting 10 Dispatched 23 0
+6 Saif fever 27 3 Waiting -1 -1 6 1 Waiting 12 0
+1 Ahsan Fever 8 5 Discharged 4 4 1 4 Waiting 1 Dispatched 4 Delivered 7 Discharged 18 0
+2 ALi heartAttack 9 1 Discharged 2 5 2 4 Waiting 2 Dispatched 6 Delivered 8 Discharged 22 0
+3 Taha accident 28 5 Discharged 5 5 3 4 Waiting 3 Dispatched 5 Delivered 9 Discharged 19 0
+5 hayat shot 29 5 Discharged 3 3 5 4 Waiting 11 Dispatched 13 Delivered 16 Discharged 21 1797363506
+7 Salman accident 7 5 Discharged 6 3 7 4 Waiting 14 Dispatched 15 Delivered 17 Discharged 20 1797363511

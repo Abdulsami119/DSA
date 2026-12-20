@@ -1,0 +1,51 @@
+18
+0 Central_Square 400 300
+1 North_Market 400 100
+2 Railway_Station 250 200
+3 Old_Town 120 300
+4 University 250 420
+5 Stadium 400 480
+6 Airport_Road 580 420
+7 Mall_Road 580 200
+8 Riverside 720 300
+9 Industrial_Area 740 480
+10 Green_Park 120 120
+11 West_End 60 450
+12 Lake_View 250 540
+13 East_Gate 700 120
+14 Hill_Top 550 60
+15 Bridge_Point 560 560
+16 Suburb_North 230 60
+17 Remote_Village 780 580
+31
+0 1 6
+0 2 5
+0 3 20
+0 4 5
+0 5 4
+0 6 5
+0 7 4
+1 2 7
+1 7 6
+1 14 5
+1 16 6
+2 3 6
+2 10 5
+3 4 6
+3 10 6
+3 11 5
+4 5 4
+4 12 5
+5 6 5
+5 15 6
+6 8 5
+6 9 6
+7 8 4
+7 13 6
+8 9 5
+8 13 5
+9 17 8
+10 16 5
+11 12 6
+12 15 7
+13 14 6
