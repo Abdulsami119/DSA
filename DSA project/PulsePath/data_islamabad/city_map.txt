@@ -31,8 +31,8 @@
 26 F-5 1050 70
 27 F-9_Park 400 235
 28 Margalla_Road 560 40
-29 Air_University_Islamabad 4# Two-way roads: from to length
-30 125
+29 Air_University_Islamabad 430 125
+# Two-way roads: from to length
 57
 28 9 4
 28 10 2

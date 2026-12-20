@@ -1,9 +1,7 @@
-# PulsePath hospitals (saved session)
-# First line: number of hospitals. Then one line each: id location totalBeds availableBeds
 6
 1 21 12 8
 2 15 15 9
-3 11 10 7
+3 11 10 6
 4 13 10 6
 5 9 8 5
 6 5 12 9

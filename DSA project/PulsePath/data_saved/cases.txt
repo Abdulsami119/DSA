@@ -1,13 +1,7 @@
-# PulsePath cases (saved session)
-# Line 1: next arrival number, event counter. Line 2: number of cases.
-# Then one line per case:
-#   id name type location severity status ambulanceId hospitalId sequence historyCount
-# followed by "status eventNumber" pairs and deliveredAt timestamp (0 if not delivered).
-# A Waiting case uses -1 for ambulanceId and hospitalId.
-8 23
+8 24
 7
 4 Hamza accident 16 3 Dispatched 3 2 4 2 Waiting 10 Dispatched 23 0
-6 Saif fever 27 3 Waiting -1 -1 6 1 Waiting 12 0
+6 Saif fever 27 3 Dispatched 6 3 6 2 Waiting 12 Dispatched 24 0
 1 Ahsan Fever 8 5 Discharged 4 4 1 4 Waiting 1 Dispatched 4 Delivered 7 Discharged 18 0
 2 ALi heartAttack 9 1 Discharged 2 5 2 4 Waiting 2 Dispatched 6 Delivered 8 Discharged 22 0
 3 Taha accident 28 5 Discharged 5 5 3 4 Waiting 3 Dispatched 5 Delivered 9 Discharged 19 0
